@@ -1,0 +1,14 @@
+[Unit]
+Description=avalcnche
+After=network.target
+
+[Service]
+User=root
+Type=simple
+ExecStart=avalanchego  --data-dir=/data/DRPC/AVAX/mainnet/data --network-id=mainnet --http-host=0.0.0.0  --http-host 0.0.0.0  --http-port 9650  
+Restart=on-failure
+LimitNOFILE=655351
+RestartSec=5s
+
+[Install]
+WantedBy=multi-user.target

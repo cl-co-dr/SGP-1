@@ -1,0 +1,16 @@
+[Unit]
+Description=Lava Provider
+After=network-online.target
+[Service]
+# the user that runs the service
+User=lavamp
+
+# set the working directory so that its easier to note the config file
+
+# since we are using the wallet we must send in the password automatically
+ExecStart=lavap_mainnet cache "127.0.0.1:7788" --metrics_address "127.0.0.1:5788" --log_level  info
+
+Restart=always
+RestartSec=3
+[Install]
+WantedBy=multi-user.target

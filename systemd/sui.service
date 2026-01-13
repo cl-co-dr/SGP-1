@@ -1,0 +1,13 @@
+[Unit]
+Description=Sui Node
+
+[Service]
+User=root
+LimitNOFILE=500000
+#Environment=RUST_BACKTRACE=1
+#Environment=RUST_LOG=debug,sui_core=debug,narwhal=debug,narwhal-primary::helper=info,jsonrpsee=error
+ExecStart=/usr/local/bin/sui-node --config-path /data/sui/fullnode.yaml
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

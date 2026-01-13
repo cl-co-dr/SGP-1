@@ -1,0 +1,16 @@
+[Unit]
+Description=dshackle for drpc
+After=network.target
+
+[Service]
+User=root
+Type=simple
+WorkingDirectory=/opt/dshackle_n
+Environment="JAVA_HOME=/usr/lib/jvm/jdk-21.0.4-oracle-x64"
+ExecStart=/opt/dshackle_n/bin/dshackle  --configPath=/etc/dshackle_n/dshackle.yaml
+Restart=on-failure
+LimitNOFILE=655351
+RestartSec=5s
+
+[Install]
+WantedBy=multi-user.target

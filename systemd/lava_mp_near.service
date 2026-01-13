@@ -1,0 +1,17 @@
+[Unit]
+Description=Lava Provider
+After=network-online.target
+[Service]
+# the user that runs the service
+User=lavamp
+
+# set the working directory so that its easier to note the config file
+WorkingDirectory=/home/lavamp/lavamp
+
+# since we are using the wallet we must send in the password automatically
+ExecStart=/usr/bin/sh -c 'echo $AXD | /usr/local/bin/lavap_mainnet  rpcprovider near_config --geolocation 32 --from mp_provider --cache-be "127.0.0.1:7788"  --keyring-backend file --node http://69.10.52.2:26657 --chain-id=lava-mainnet-1'
+
+Restart=always
+RestartSec=3
+[Install]
+WantedBy=multi-user.target

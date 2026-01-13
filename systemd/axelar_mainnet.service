@@ -1,0 +1,17 @@
+[Unit]
+Description=Axelar mainnet 
+After=network-online.target
+[Service]
+# the user that runs the service
+User=root
+
+# set the working directory so that its easier to note the config file
+
+# since we are using the wallet we must send in the password automatically
+ExecStart=axelard_main_peb start --home /data/AXELAR/mainnet
+
+Restart=always
+RestartSec=3
+LimitNOFILE=65536
+[Install]
+WantedBy=multi-user.target

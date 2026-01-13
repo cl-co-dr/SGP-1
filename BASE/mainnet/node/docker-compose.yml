@@ -1,0 +1,31 @@
+services:
+  execution:
+    build:
+      context: .
+      dockerfile: ${CLIENT}/Dockerfile
+    ports:
+      - "11545:8545"       # RPC
+      - "11546:8546"       # websocket
+      - "7301:6060"       # metrics
+      - "37303:30303"     # P2P TCP
+      - "37303:30303/udp" # P2P UDP
+    command: [ "bash", "./execution-entrypoint" ]
+    volumes:
+        - ${HOST_DATA_DIR}:/data
+    env_file:
+      - .env.mainnet
+  node:
+    build:
+      context: .
+      dockerfile: ${CLIENT}/Dockerfile
+    depends_on:
+      - execution
+    ports:
+      - "12545:8545"     # RPC
+      - "12222:9222"     # P2P TCP
+      - "12222:9222/udp" # P2P UDP
+      - "12300:7300"     # metrics
+      - "12060:6060"     # pprof
+    command: [ "bash", "./op-node-entrypoint" ]
+    env_file:
+      - .env.mainnet

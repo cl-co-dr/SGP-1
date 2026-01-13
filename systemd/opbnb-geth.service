@@ -1,0 +1,51 @@
+[Unit]
+Description=opbnb opgeth mainnet
+After=network-online.target
+
+[Service]
+User=root
+EnvironmentFile=/data/DRPC/oPBNB/op-geth-data/env
+ExecStart=/data/DRPC/oPBNB/op-geth-data/op-geth \
+  --datadir="/data/DRPC/oPBNB/op-geth-data/datadir" \
+  --verbosity=3 \
+  --port=31803 \
+  --http \
+  --http.corsdomain="*" \
+  --http.vhosts="*" \
+  --http.addr=0.0.0.0 \
+  --http.port=8885 \
+  --http.api=net,eth,engine,debug,trace,txpool \
+  --ws \
+  --state.scheme path --db.engine pebble \
+  --ws.addr=0.0.0.0 \
+  --ws.port=8896 \
+  --ws.origins="*" \
+  --ws.api=net,eth,engine,debug,trace,txpool \
+  --syncmode=full \
+  --maxpeers=10 \
+  --networkid=${CHAIN_ID} \
+  --miner.gaslimit=150000000 \
+  --txpool.globalslots=10000 \
+  --txpool.globalqueue=5000 \
+  --txpool.accountqueue=200 \
+  --txpool.accountslots=200 \
+  --cache 32000 \
+  --cache.preimages \
+  --allow-insecure-unlock \
+  --authrpc.addr="0.0.0.0" \
+  --authrpc.port="8881" \
+  --authrpc.vhosts="*" \
+  --authrpc.jwtsecret=/data/DRPC/oPBNB/jwt.txt \
+  --gcmode=full \
+  --metrics \
+  --metrics.port 6060 \
+  --metrics.addr 0.0.0.0 \
+  --rollup.sequencerhttp=${L2_RPC} \
+  --bootnodes=${P2P_BOOTNODES}
+
+Restart=always
+RestartSec=3
+LimitNOFILE=6553511
+
+[Install]
+WantedBy=multi-user.target

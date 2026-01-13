@@ -1,0 +1,40 @@
+version: v1
+port: 12448
+host: 0.0.0.0
+ 
+tls:
+  enabled: true
+  server:
+    certificate: /etc/letsencrypt/live/drpc-as.brightlystake.com/fullchain.pem
+    key: /etc/letsencrypt/live/drpc-as.brightlystake.com/privkey.pem
+ 
+auth:
+  enabled: true
+  publicKeyOwner: drpc
+  server:
+    keys:
+      provider-private-key: /etc/dshackle/keys/private-Brightlystake.p8.key
+      external-public-key: /etc/dshackle/keys/public-drpc.pem
+
+monitoring:
+  enabled: true
+  jvm: false
+  extended: false
+  prometheus:
+    enabled: true
+    bind: 0.0.0.0
+    port: 8081
+    path: /metrics
+
+cluster:
+  upstreams:
+    - id: Azero-main-rass
+      chain: alephzero
+      labels:
+        archive: true
+      connection:
+        generic:
+          rpc:
+            url: "http://127.0.0.1:8547"
+          ws:
+            url: "ws://127.0.0.1:8547"

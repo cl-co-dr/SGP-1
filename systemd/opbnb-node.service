@@ -1,0 +1,43 @@
+[Unit]
+Description=opbnb opnode mainnet
+After=network-online.target
+
+[Service]
+User=root
+WorkingDirectory=/data/DRPC/oPBNB/op-node-data
+EnvironmentFile=/data/DRPC/oPBNB/op-node-data/env
+ExecStart=/data/DRPC/oPBNB/op-node-data/op-node \
+  --l1.trustrpc \
+  --sequencer.l1-confs=15 \
+  --verifier.l1-confs=15 \
+  --l1.http-poll-interval 3s \
+  --l1.epoch-poll-interval 45s \
+  --l1.rpc-max-batch-size 20 \
+  --rollup.config=/data/DRPC/oPBNB/op-node-data/rollup.json \
+  --rpc.addr=0.0.0.0 \
+  --rpc.port=8886 \
+  --p2p.sync.req-resp \
+  --p2p.listen.ip=0.0.0.0 \
+  --p2p.listen.tcp=9004 \
+  --p2p.listen.udp=9004 \
+  --snapshotlog.file=/data/DRPC/oPBNB/op-node-data/snapshot.log \
+  --p2p.bootnodes=${P2P_BOOTNODES} \
+  --metrics.enabled \
+  --metrics.addr=0.0.0.0 \
+  --metrics.port=7300 \
+  --rpc.enable-admin \
+  --l1=${L1_RPC} \
+  --l2=${L2_RPC} \
+  --l2.jwt-secret=/data/DRPC/oPBNB/jwt.txt \
+#  --l2.engine-sync=true \
+  --syncmode=execution-layer \
+  --l2.skip-sync-start-check=true \  
+  --log.level=warning
+
+Restart=always
+RestartSec=3
+LimitNOFILE=6553511
+
+[Install]
+WantedBy=multi-user.target
+  

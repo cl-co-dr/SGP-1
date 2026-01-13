@@ -1,0 +1,14 @@
+# Environment files
+.env*
+!.env
+!.env.mainnet
+!.env.sepolia
+
+# Data directories
+/geth-data*/
+/reth-data*/
+
+# Local files
+/.idea/
+.DS_Store
+scripts/

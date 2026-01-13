@@ -1,0 +1,12 @@
+BASE/mainnet/node/geth-data
+ETH/consensus/dist
+ETH/consensus/prysm/.eth2
+ETH/reth/data
+ETH/reth/data/download
+downloads
+LISK/mainnet/lisk-node/geth-data
+Azero-arb/snaps
+Azero-arb/arb-alephzero-mainnet
+Azer-arb-sep/arb-alephzero-sepolia
+AVAX
+oPBNB

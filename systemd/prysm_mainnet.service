@@ -1,0 +1,14 @@
+[Unit]
+Description=Prysm  eth mainnet
+After=network-online.target
+
+[Service]
+User=root
+ExecStart=/data/DRPC/ETH/consensus/prysm.sh  beacon-chain  --datadir=/data/DRPC/ETH/consensus/prysm/.eth2  --monitoring-port  8070  --execution-endpoint=http://localhost:8551 --mainnet --jwt-secret=/data/DRPC/ETH/consensus/prysm/jwt.key  --block-batch-limit=1024 --rpc-host  0.0.0.0 --rpc-port 4000 --grpc-gateway-host 0.0.0.0 --grpc-gateway-port 3500 --checkpoint-sync-url=https://beaconstate.info --genesis-beacon-api-url=https://beaconstate.info  --accept-terms-of-use  --subscribe-all-data-subnets --disable-last-epoch-targets
+
+Restart=always
+RestartSec=3
+LimitNOFILE=65535
+
+[Install]
+WantedBy=multi-user.target
